@@ -3,6 +3,25 @@ let level=0;
 let gameSeq=[];
 let userSeq=[];
 let h=document.querySelector("h4");
+/**
+ * Restores an optional cached player profile.
+ * Older or partially saved entries may not contain profile or name data.
+ */
+function restorePlayerGreeting() {
+    const storedPlayer = localStorage.getItem("simonPlayer");
+    if (!storedPlayer) return;
+
+    let player;
+    try {
+        player = JSON.parse(storedPlayer);
+    } catch {
+        return;
+    }
+
+    h.innerText = `Welcome, ${player.profile.name.trim()}! Press any key to start`;
+}
+
+restorePlayerGreeting();
 let colors=["yellow","green","blue","red"];
 
 document.addEventListener("keypress",()=>{
