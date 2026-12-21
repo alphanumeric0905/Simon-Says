@@ -17,7 +17,7 @@ function levelUp(){
     userSeq=[];
     level++;
     h.innerText=`Level ${level}`;
-    let idx=Math.floor(Math.random()*3);
+    let idx = Math.round(Math.random() * (colors.length - 1));
     let color=colors[idx];
     let btn=document.querySelector(`.${color}`);
     gameSeq.push(color);
