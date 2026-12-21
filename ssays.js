@@ -3,6 +3,7 @@ let level=0;
 let gameSeq=[];
 let userSeq=[];
 let h=document.querySelector("h4");
+let levelStatus = document.querySelector("#level-status");
 let colors=["yellow","green","blue","red"];
 
 document.addEventListener("keypress",()=>{
@@ -16,6 +17,7 @@ document.addEventListener("keypress",()=>{
 function levelUp(){
     userSeq=[];
     level++;
+    levelStatus.innerText = `Current level: ${level - 1}`;
     h.innerText=`Level ${level}`;
     let idx=Math.floor(Math.random()*3);
     let color=colors[idx];
