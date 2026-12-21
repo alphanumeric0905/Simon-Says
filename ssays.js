@@ -3,6 +3,16 @@ let level=0;
 let gameSeq=[];
 let userSeq=[];
 let h=document.querySelector("h4");
+function showPersonalizedGreeting() {
+    const params = new URLSearchParams(window.location.search);
+    const playerName = params.get("name");
+
+    if (playerName) {
+        h.innerHTML = `Welcome, ${playerName}!`;
+    }
+}
+
+showPersonalizedGreeting();
 let colors=["yellow","green","blue","red"];
 
 document.addEventListener("keypress",()=>{
